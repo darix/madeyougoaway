@@ -202,6 +202,7 @@ def run():
         {'require_in': ['nftables_service']},
         {'watch_in': ["nftables_service"]},
         {'contents': _generate_content(pillar_path='nftables:config', header_content = default_header_content)},
+        {'check_cmd': f"nft -c -f"},
       ]
     }
 
